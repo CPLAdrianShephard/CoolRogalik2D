@@ -68,6 +68,7 @@ public class DungeonGenerator : MonoBehaviour
             }
             _spawnedRooms[pos] = room;
         }
+
     }
     public void GenerateNextFloor()
     {
