@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: IncendiaryAmmo
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   Title: Incendiary Ammo
-  Icon: {fileID: 0}
+  Icon: {fileID: -7748815120229386503, guid: 34b069dd888a0dc4b90d0710bf134f75, type: 3}
   Rarity: 1
   Kind: 1
   Weight: 25

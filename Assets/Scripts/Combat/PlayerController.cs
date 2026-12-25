@@ -47,7 +47,7 @@ public class PlayerController : MonoBehaviour
             Vector2 dir = Quaternion.Euler(0f, 0f, offset) * baseDir;
 
             Projectile proj = Instantiate(ProjectilePrefab, FirePoint.position, Quaternion.identity);
-            proj.Init(dir, 10f * DamageMultiplier, HasBurn, RicochetCount);
+            proj.Init(dir, 10f * DamageMultiplier, HasBurn, RicochetCount, false, gameObject);
         }
     }
 

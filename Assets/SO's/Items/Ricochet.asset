@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ricochet
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   Title: Ricochet
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: caf4b30e5db4c874f8657e30745aa8f5, type: 3}
   Rarity: 1
   Kind: 1
   Weight: 25

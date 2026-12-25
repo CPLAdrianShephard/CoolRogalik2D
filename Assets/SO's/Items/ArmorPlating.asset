@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ArmorPlating
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   Title: Armor Plating
-  Icon: {fileID: 0}
+  Icon: {fileID: 7836329311782156648, guid: 2123c15306b0af94687db917c04c396d, type: 3}
   Rarity: 0
   Kind: 1
   Weight: 45

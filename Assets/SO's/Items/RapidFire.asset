@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RapidFire
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   Title: Rapid Fire
-  Icon: {fileID: 0}
+  Icon: {fileID: 2807188605557660194, guid: 055ff86d24af2fa4085b0dd35b187b58, type: 3}
   Rarity: 0
   Kind: 2
   Weight: 50

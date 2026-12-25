@@ -7,13 +7,16 @@ public class GameManager : MonoBehaviour
     public DungeonGenerator Generator;
     public PlayerHealth PlayerHp;
     public RunLogger Logger;
+    public RunSummaryUI SummaryUI;
     public int RunSeed = 4471;
     public int RunCoins = 0;
     public int MetaCrystals = 0;
     public int KillsCount = 0;
     public string LastDeathReason = "Unknown";
     private float _runStartTime;
+    private bool _runFinished = false;
     private const string MetaKey = "MetaCrystals";
+    private const string NextSeedKey = "NextRunSeed";
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -23,6 +26,7 @@ public class GameManager : MonoBehaviour
         }
         Instance = this;
         MetaCrystals = PlayerPrefs.GetInt(MetaKey, 0);
+        RunSeed = PlayerPrefs.GetInt(NextSeedKey, RunSeed);
     }
     private void Start()
     {
@@ -35,12 +39,16 @@ public class GameManager : MonoBehaviour
         KillsCount = 0;
         LastDeathReason = "None";
         _runStartTime = Time.time;
+        _runFinished = false;
         if (PlayerHp != null)
         {
             PlayerHp.OnPlayerDied -= HandlePlayerDied;
             PlayerHp.OnPlayerDied += HandlePlayerDied;
         }
-        Generator.GenerateFloor(1, RunSeed);
+        if (Generator != null)
+        {
+            Generator.GenerateFloor(1, RunSeed);
+        }
     }
     public void RegisterEnemyKill(int coins)
     {
@@ -49,7 +57,11 @@ public class GameManager : MonoBehaviour
     }
     public void AdvanceFloorOrWin()
     {
-        if (Generator.CurrentFloor < 3)
+        if (_runFinished)
+        {
+            return;
+        }
+        if (Generator != null && Generator.CurrentFloor < 3)
         {
             Generator.GenerateNextFloor();
         }
@@ -60,24 +72,43 @@ public class GameManager : MonoBehaviour
     }
     private void HandlePlayerDied()
     {
+        if (_runFinished)
+        {
+            return;
+        }
         FinishRun(LastDeathReason);
     }
     private void FinishRun(string outcome)
     {
+        _runFinished = true;
+        int currentFloor = Generator != null ? Generator.CurrentFloor : 1;
         float duration = Time.time - _runStartTime;
-        int earnedCrystals = Mathf.Max(5, KillsCount * 2 + Generator.CurrentFloor * 10);
+        int earnedCrystals = Mathf.Max(5, KillsCount * 2 + currentFloor * 10);
         MetaCrystals += earnedCrystals;
         PlayerPrefs.SetInt(MetaKey, MetaCrystals);
         PlayerPrefs.Save();
         if (Logger != null)
         {
-            Logger.LogRun(RunSeed, duration, Generator.CurrentFloor, outcome);
+            Logger.LogRun(RunSeed, duration, currentFloor, outcome);
+        }
+        if (SummaryUI != null)
+        {
+            SummaryUI.ShowSummary(
+                currentFloor,
+                duration,
+                KillsCount,
+                earnedCrystals,
+                MetaCrystals,
+                outcome
+            );
         }
     }
     public void InstantRestart()
     {
         int nextSeed = RunSeed + 1;
+        PlayerPrefs.SetInt(NextSeedKey, nextSeed);
+        PlayerPrefs.Save();
+        Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        RunSeed = nextSeed;
     }
 }

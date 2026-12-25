@@ -69,6 +69,6 @@ public class ShooterEnemy : EnemyBase
         Vector3 spawnPos = FirePoint != null ? FirePoint.position : transform.position;
         Vector2 dir = (PlayerTarget.position - spawnPos).normalized;
         Projectile bullet = Instantiate(EnemyBulletPrefab, spawnPos, Quaternion.identity);
-        bullet.Init(dir, ContactDamage, false, 0);
+        bullet.Init(dir, ContactDamage, false, 0, true, gameObject);
     }
 }

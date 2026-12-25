@@ -48,7 +48,7 @@ public class BossEnemy : EnemyBase
             float angle = (i - (count - 1) * 0.5f) * spread;
             Vector2 dir = Quaternion.Euler(0f, 0f, angle) * baseDir;
             Projectile bullet = Instantiate(BossBulletPrefab, transform.position, Quaternion.identity);
-            bullet.Init(dir, Mathf.Max(8, ContactDamage / 2), false, 0);
+            bullet.Init(dir, Mathf.Max(8, ContactDamage / 2), false, 0, true, gameObject);
         }
     }
     protected override void Die()

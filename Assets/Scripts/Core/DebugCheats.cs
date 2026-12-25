@@ -1,31 +1,43 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class DebugCheats : MonoBehaviour
 {
     public PlayerHealth PlayerHp;
     public PlayerController PlayerCtrl;
     public ItemData TestItem;
-    public DungeonGenerator Generator;
+
 #if UNITY_EDITOR
     private void Update()
     {
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard == null)
+        if (Input.GetKeyDown(KeyCode.Alpha8))
         {
-            return;
+            if (GameManager.Instance != null)
+            {
+                Debug.Log("[DebugCheats] AdvanceFloorOrWin");
+                GameManager.Instance.AdvanceFloorOrWin();
+            }
         }
-        if (keyboard.f1Key.wasPressedThisFrame && PlayerHp != null)
+        if (Input.GetKeyDown(KeyCode.Alpha9))
         {
-            PlayerHp.ToggleGodMode();
+            if (PlayerCtrl != null && TestItem != null)
+            {
+                PlayerCtrl.AddItem(TestItem);
+                Debug.Log($"[DebugCheats] Added item: {TestItem.Title}");
+            }
+            else if (PlayerHp != null)
+            {
+                PlayerHp.TakeDamage(-25, "DebugHeal");
+                Debug.Log("[DebugCheats] Healed player");
+            }
         }
-        if (keyboard.f2Key.wasPressedThisFrame && PlayerCtrl != null && TestItem != null)
+        if (Input.GetKeyDown(KeyCode.Alpha0))
         {
-            PlayerCtrl.AddItem(TestItem);
-        }
-        if (keyboard.f3Key.wasPressedThisFrame && Generator != null)
-        {
-            Generator.GenerateNextFloor();
+            if (PlayerHp != null)
+            {
+                GameManager.Instance.LastDeathReason = "DebugKill";
+                PlayerHp.TakeDamage(99999, "DebugKill");
+                Debug.Log("[DebugCheats] Forced death");
+            }
         }
     }
 #endif
